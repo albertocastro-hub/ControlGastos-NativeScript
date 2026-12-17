@@ -1,0 +1,28 @@
+<ActionBar title="Registrar gasto"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+    <Label text="Nuevo gasto" class="h1"></Label>
+
+    <Label text="Concepto del gasto" class="m-t-15"></Label>
+
+    <TextField
+      hint="Ej. Comida, transporte"
+      [(ngModel)]="description">
+    </TextField>
+
+    <Label text="Cantidad" class="m-t-15"></Label>
+
+    <TextField
+      hint="Ej. 150"
+      keyboardType="number"
+      [(ngModel)]="amount">
+    </TextField>
+
+    <Button
+      text="Guardar gasto"
+      class="btn btn-primary m-t-20"
+      (tap)="saveExpense()">
+    </Button>
+  </StackLayout>
+</ScrollView>

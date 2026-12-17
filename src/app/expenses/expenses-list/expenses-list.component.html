@@ -1,0 +1,28 @@
+<ActionBar title="Mis gastos"></ActionBar>
+
+<StackLayout class="p-20">
+  <Label text="Control de gastos" class="expense-title"></Label>
+  <Label
+      *ngIf="platformMessage"
+      [text]="platformMessage"
+      class="text-center text-muted p-10">
+  </Label>
+
+  <Button
+    text="Agregar gasto"
+    class="btn btn-primary"
+    (tap)="goToNewExpense()">
+  </Button>
+
+  <Label
+    *ngIf="expenses.length === 0"
+    text="Todavía no tienes gastos registrados."
+    class="text-center p-20">
+  </Label>
+
+  <StackLayout *ngFor="let expense of expenses" class="expense-card">
+    <Label [text]="expense.description" class="expense-description"></Label>
+    <Label [text]="'$' + expense.amount.toFixed(2)" class="expense-amount"></Label>
+    <Label [text]="expense.date.toLocaleDateString()"></Label>
+  </StackLayout>
+</StackLayout>
